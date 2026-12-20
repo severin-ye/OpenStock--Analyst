@@ -5,7 +5,7 @@
 **Rank, don't score. Buy the cheapest, not the best.**
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-yellow.svg)](LICENSE)
 [![Version 3.2.0](https://img.shields.io/badge/version-3.2.0-green.svg)]()
 
 [English](README.md) · [中文](README-zh.md)
@@ -467,4 +467,4 @@ Don't be most investors.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Severin Ye's original code is available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). This source-available license permits commercial use except by Anthropic and other excluded parties. Third-party material retains its original terms. InvestSkill remains under [MIT](src/investskill/LICENSE).

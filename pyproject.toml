@@ -3,7 +3,8 @@ name = "stock-analysis"
 version = "3.0.0"
 description = "综合投资分析框架 — Greenblatt 四层加权排名 + 多市场支持"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE", "NOTICE", "src/investskill/LICENSE"]
 requires-python = ">=3.12"
 authors = [{name = "severin"}]
 keywords = ["investment", "stock-analysis", "greenblatt", "valuation"]
@@ -60,7 +61,7 @@ warn_unused_configs = true
 ignore_missing_imports = true
 
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

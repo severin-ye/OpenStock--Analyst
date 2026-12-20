@@ -5,7 +5,7 @@ This project includes software developed by third parties:
 
 1. InvestSkill v1.6.0
    Copyright (c) 2026 yennanliu
-   MIT License — see stock_kit/InvestSkill/LICENSE
+   MIT License — see src/investskill/LICENSE
 
 2. yfinance
    Copyright (c) 2024 Ran Aroussi

@@ -140,4 +140,4 @@ npm run typecheck
 
 ## 许可证
 
-MIT License
+Severin Ye 的原创代码采用 [MIT + NO CLAUDE（MITNC-1.0）](../LICENSE)。该源码可用许可允许商用，Anthropic 等协议列明的主体除外。第三方内容沿用原许可。

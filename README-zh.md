@@ -5,7 +5,7 @@
 **排名优于打分。买最便宜的，不是最好的。**
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-yellow.svg)](LICENSE)
 [![Version 3.2.0](https://img.shields.io/badge/version-3.2.0-green.svg)]()
 
 [English](README.md) · [中文](README-zh.md)
@@ -348,4 +348,4 @@ Greenblatt 的公式不性感。它不预测未来。但它跑赢 96% 的基金�
 
 ## 许可证
 
-MIT。详见 [LICENSE](LICENSE)。
+Severin Ye 的原创代码采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。该源码可用许可允许商用，Anthropic 等协议列明的主体除外。第三方内容沿用原许可。InvestSkill 仍采用 [MIT](src/investskill/LICENSE)。
