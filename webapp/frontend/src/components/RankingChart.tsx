@@ -26,7 +26,7 @@ export function RankingChart({ data }: RankingChartProps) {
         <BarChart
           data={chartData}
           layout="vertical"
-          margin={{ top: 5, right: 30, left: 100, bottom: 5 }}
+          margin={{ top: 5, right: 16, left: 0, bottom: 5 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
           <XAxis 
@@ -40,7 +40,8 @@ export function RankingChart({ data }: RankingChartProps) {
             dataKey="name"
             tick={{ fontSize: 12, fill: '#0f172a' }}
             axisLine={{ stroke: '#e2e8f0' }}
-            width={90}
+            width={88}
+            tickFormatter={(label: string) => label.length > 7 ? label.slice(0, 6) + "…" : label}
           />
           <Tooltip
             content={({ active, payload }) => {

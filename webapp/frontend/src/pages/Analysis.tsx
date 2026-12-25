@@ -62,6 +62,7 @@ export function Analysis() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
           <input
             type="text"
+            aria-label="搜索公司名称或代码"
             placeholder="搜索公司名称、代码..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -70,7 +71,7 @@ export function Analysis() {
         </div>
 
         {/* 公司列表 */}
-        <div className="max-h-[400px] overflow-y-auto space-y-2">
+        <div className="company-options overflow-y-auto space-y-2">
           {companiesLoading ? (
             <div className="flex items-center justify-center py-8">
               <Loader2 className="w-6 h-6 text-accent animate-spin" />
@@ -82,6 +83,7 @@ export function Analysis() {
             filteredCompanies.map((company) => (
               <button
                 key={company.ticker}
+                aria-pressed={selectedCompany === company.name_zh}
                 onClick={() => setSelectedCompany(company.name_zh)}
                 className={clsx(
                   'w-full flex items-center justify-between p-4 rounded-xl transition-all duration-200 text-left',

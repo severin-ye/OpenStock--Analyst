@@ -74,6 +74,7 @@ export function Dashboard() {
         {markets.map((market) => (
           <button
             key={market.id}
+            aria-pressed={selectedMarket === market.id}
             onClick={() => setSelectedMarket(market.id)}
             className={clsx(
               'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',

@@ -162,3 +162,29 @@
   .ranking-scroll .ranking-table :is(th, td) { padding: .625rem .75rem; }
   .ranking-scroll .ranking-table :is(th, td):nth-child(2) { width: 7rem; }
 }
+
+.investment-nav :is(button,a), .investment-main button { min-height: 44px; }
+.investment-nav button { min-width: 44px; }
+.investment-nav #market-menu { max-height: min(22rem,calc(100dvh - 4rem)); overflow-y: auto; }
+:where(.investment-nav,.investment-main) :is(a,button,input):focus-visible { outline: 3px solid #1d4ed8; outline-offset: -3px; }
+.investment-main { padding-block: clamp(1.125rem,3.5vh,2.25rem) max(2rem,env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
+.investment-main h1 { font-size: clamp(1.5rem,3vw,2rem); line-height: 1.25; letter-spacing: -.02em; }
+.investment-main :is(.grid,.flex) > * { min-width: 0; }
+.investment-main .glass-card { box-shadow: 0 3px 10px rgb(15 23 42 / 5%); border: 1px solid #e2e8f0; }
+.investment-main .text-slate-400 { color: #56677e; }
+.company-heading > div > .flex, .metric-line .flex { flex-wrap: wrap; }
+.company-metrics { grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); font-variant-numeric: tabular-nums; }
+.company-options { max-height: clamp(12rem,45dvh,25rem); overscroll-behavior: contain; }
+.report-row { gap: .75rem; }
+.report-row svg { flex: none; }
+@media (max-width: 40rem) {
+  .investment-main .glass-card.p-6, .report-row { padding: 1rem; }
+  .investment-main .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+  .company-heading { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .75rem; }
+  .company-heading .text-right { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; }
+  .company-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .625rem; }
+  .company-metrics > *, .metric-line { padding: .875rem; }
+  .investment-main input { font-size: 1rem; }
+}
+@media (max-height: 30rem) { .investment-nav { position: static; } }
+@media (prefers-reduced-motion: reduce) { .animate-float { animation: none; } }

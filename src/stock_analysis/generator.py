@@ -140,6 +140,16 @@ tr.hi{background:#f0fdf4}
 .method p{font-size:12px;color:var(--slate);line-height:1.8}
 footer{text-align:center;padding:16px 0;font-size:11px;color:var(--muted)}
 .crypto-card{border-color:var(--amber) !important;background:linear-gradient(135deg,#fff 0%,#fffbeb 100%) !important}
+@media screen {
+  .wrap { padding: clamp(1rem,3vw,2rem); overflow-wrap: anywhere; }
+  .card { padding: clamp(1rem,2.5vw,1.75rem); min-width: 0; }
+  .chart-wrap canvas { max-width: 100%; }
+  .t-wrap { overflow: auto; max-height: 68dvh; font-variant-numeric: tabular-nums; }
+  .t-wrap table { min-width: 48rem; overflow-wrap: normal; }
+  .t-wrap th { position: sticky; top: 0; background: #f1f5f9; }
+  a:focus-visible { outline: 3px solid currentColor; }
+}
+@media screen and (max-width: 640px) { .leaderboard { grid-template-columns: minmax(0,1fr); } }
 </style>"""
 
 
@@ -406,7 +416,7 @@ def generate() -> str:
         统一十分制 = 将股票、BTC、PoS 加密各自的四层原始指标映射到统一语义标尺后加权，范围 1-10（越大越好）<br>
         总榜按统一十分制从高到低排序；加密标的进入总榜，不再单独满分处理
   </p>
-  <div class="t-wrap">
+  <div class="t-wrap" role="region" tabindex="0" aria-label="排名明细">
     <table>
       <thead>
         <tr><th>标的</th><th>L1</th><th>L2</th><th>L3</th><th>L4</th><th>综合分</th><th>十分制</th><th>排名</th></tr>

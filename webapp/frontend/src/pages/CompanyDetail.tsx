@@ -79,9 +79,10 @@ export function CompanyDetail() {
   return (
     <div className="space-y-8">
       {/* 返回按钮 + 标题 */}
-      <div className="flex items-start gap-4">
+      <div className="company-heading flex items-start gap-4">
         <Link 
-          to="/" 
+          to="/"
+          aria-label="返回排名"
           className="p-2 rounded-lg text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors mt-1"
         >
           <ArrowLeft className="w-5 h-5" />
@@ -109,7 +110,7 @@ export function CompanyDetail() {
       </div>
 
       {/* KPI 卡片 */}
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      <div className="company-metrics grid gap-4">
         <MetricCard 
           label="当前价格" 
           value={`${data.currency}${data.price.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
@@ -153,7 +154,7 @@ export function CompanyDetail() {
           <h2 className="text-lg font-semibold text-navy mb-4">四层排名详情</h2>
           <div className="space-y-4">
             {data.ranking.rows.map((row) => (
-              <div key={row.layer} className="flex items-center gap-4 p-4 rounded-xl bg-slate-50">
+              <div key={row.layer} className="metric-line flex items-center gap-4 p-4 rounded-xl bg-slate-50">
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
                   <span className="text-lg font-bold text-accent">{row.layer}</span>
                 </div>

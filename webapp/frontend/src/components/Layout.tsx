@@ -8,7 +8,7 @@ import {
   X,
   RefreshCw
 } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { clsx } from 'clsx'
 
 const navigation = [
@@ -19,6 +19,7 @@ const navigation = [
 
 export function Layout() {
   const location = useLocation()
+  const menuToggle = useRef<HTMLButtonElement>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
@@ -30,7 +31,13 @@ export function Layout() {
       </div>
 
       {/* 导航栏 */}
-      <nav className="sticky top-0 z-50 glass-card border-b border-white/20">
+      <nav className="investment-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95" aria-label="主导航"
+        onKeyDown={event => {
+          if (event.key === 'Escape' && mobileMenuOpen) {
+            setMobileMenuOpen(false)
+            menuToggle.current?.focus()
+          }
+        }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -53,6 +60,7 @@ export function Layout() {
                   <Link
                     key={item.name}
                     to={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     className={clsx(
                       'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
                       isActive
@@ -80,6 +88,10 @@ export function Layout() {
 
             {/* 移动菜单按钮 */}
             <button
+              ref={menuToggle}
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuOpen ? "market-menu" : undefined}
+              aria-label={mobileMenuOpen ? "收起导航" : "打开导航"}
               className="md:hidden p-2 rounded-lg text-slate-500 hover:text-navy"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
@@ -90,7 +102,7 @@ export function Layout() {
 
         {/* 移动导航 */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-100 bg-white/95 backdrop-blur-xl">
+          <div id="market-menu" className="md:hidden border-t border-slate-100 bg-white/95 backdrop-blur-xl">
             <div className="px-4 py-3 space-y-1">
               {navigation.map((item) => {
                 const Icon = item.icon
@@ -99,6 +111,7 @@ export function Layout() {
                   <Link
                     key={item.name}
                     to={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
                     className={clsx(
                       'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all',
@@ -112,13 +125,16 @@ export function Layout() {
                   </Link>
                 )
               })}
+              <button className="flex items-center gap-3 px-4 py-3 text-sm font-medium" onClick={() => window.location.reload()}>
+                <RefreshCw className="w-5 h-5" />刷新数据
+              </button>
             </div>
           </div>
         )}
       </nav>
 
       {/* 主内容 */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="investment-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Outlet />
       </main>
 

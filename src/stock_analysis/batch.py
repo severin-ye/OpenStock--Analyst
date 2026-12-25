@@ -493,6 +493,15 @@ tr:last-child td{{border-bottom:none}}
 a{{color:var(--blue);text-decoration:none}}
 a:hover{{text-decoration:underline}}
 footer{{text-align:center;padding:32px 0;font-size:11px;color:var(--slate);margin-top:40px;border-top:1px solid var(--border)}}
+@media screen {{
+  .wrap {{ padding: clamp(1rem,3vw,2rem); overflow-wrap: anywhere; }}
+  .stats {{ display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .75rem; }}
+  .stat-card {{ min-width: 0; }}
+  .batch-table {{ overflow: auto; max-height: 68dvh; font-variant-numeric: tabular-nums; }}
+  .batch-table table {{ min-width: 38rem; overflow: visible; overflow-wrap: normal; }}
+  .batch-table th {{ position: sticky; top: 0; }}
+  :focus-visible {{ outline: 3px solid #1d4ed8; }}
+}}
 </style>
 </head>
 <body>
@@ -507,6 +516,7 @@ footer{{text-align:center;padding:32px 0;font-size:11px;color:var(--slate);margi
     <div class="stat-card"><div class="num">{summary.total_elapsed:.1f}s</div><div class="label">总耗时</div></div>
 </div>
 
+<div class="batch-table" role="region" tabindex="0" aria-label="批次明细">
 <table>
 <thead>
 <tr>
@@ -528,6 +538,7 @@ footer{{text-align:center;padding:32px 0;font-size:11px;color:var(--slate);margi
 {''.join(rows_html)}
 </tbody>
 </table>
+</div>
 
 <footer>InvestSkill v3.1 · 批次分析汇总 · 教育性分析，不构成投资建议</footer>
 </div>

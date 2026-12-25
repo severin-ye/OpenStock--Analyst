@@ -60,6 +60,7 @@ export function Reports() {
         </div>
         <div className="flex flex-wrap gap-2">
           <button
+            aria-pressed={!selectedCompany}
             onClick={() => setSelectedCompany(null)}
             className={clsx(
               'px-4 py-2 rounded-lg text-sm font-medium transition-all',
@@ -73,6 +74,7 @@ export function Reports() {
           {filteredCompanies.map((company) => (
             <button
               key={company}
+              aria-pressed={selectedCompany === company}
               onClick={() => setSelectedCompany(company)}
               className={clsx(
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all',
@@ -117,7 +119,7 @@ export function Reports() {
                     href={report.path}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between px-6 py-4 hover:bg-blue-50/50 transition-colors group"
+                    className="report-row flex items-center justify-between px-6 py-4 hover:bg-blue-50/50 transition-colors group"
                   >
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
@@ -127,7 +129,7 @@ export function Reports() {
                         <p className="font-medium text-navy group-hover:text-accent transition-colors">
                           {report.filename}
                         </p>
-                        <div className="flex items-center gap-4 mt-1">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
                           <span className="flex items-center gap-1 text-xs text-slate-500">
                             <Calendar className="w-3 h-3" />
                             {new Date(report.modified).toLocaleDateString('zh-CN', {
