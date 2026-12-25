@@ -139,3 +139,26 @@
 .table-container {
   @apply overflow-x-auto rounded-xl border border-slate-200;
 }
+
+/* Keep the company in view while comparing the four score columns. */
+.ranking-scroll {
+  overflow: auto;
+  max-height: max(16rem, 68dvh);
+  scroll-padding: 3.5rem 0 0 9rem;
+}
+.ranking-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.ranking-scroll .ranking-table { min-width: 54rem; border-collapse: separate; border-spacing: 0; }
+.ranking-scroll .ranking-table :is(th, td):nth-child(2) {
+  position: sticky;
+  left: 0;
+  width: 9rem;
+  overflow-wrap: anywhere;
+  background-color: white;
+  box-shadow: 1px 0 #e2e8f0;
+}
+.ranking-scroll .ranking-table th:nth-child(2) { background-color: #f8fafc; z-index: 1; }
+.ranking-scroll .ranking-table .highlight td:nth-child(2) { background-color: #f0f9ff; }
+@media (max-width: 640px) {
+  .ranking-scroll .ranking-table :is(th, td) { padding: .625rem .75rem; }
+  .ranking-scroll .ranking-table :is(th, td):nth-child(2) { width: 7rem; }
+}

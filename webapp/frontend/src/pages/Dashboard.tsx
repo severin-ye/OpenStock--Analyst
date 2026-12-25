@@ -1,18 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { 
-  TrendingUp, 
-  TrendingDown, 
-  Minus,
   ChevronRight,
   RefreshCw,
-  Filter,
   BarChart3
 } from 'lucide-react'
 import { clsx } from 'clsx'
 import { useRankings, useRefresh } from '../hooks/useApi'
 import { RankingChart } from '../components/RankingChart'
-import type { RankingData } from '../lib/api'
 
 const markets = [
   { id: '', label: '全部市场', emoji: '🌍' },
@@ -35,19 +30,6 @@ function getRankBadgeClass(rank: number): string {
   if (rank === 2) return 'rank-2'
   if (rank === 3) return 'rank-3'
   return 'rank-other'
-}
-
-function parseRank(rankStr: string): number {
-  const match = rankStr.match(/#(\d+)/)
-  return match ? parseInt(match[1]) : 0
-}
-
-function TrendIcon({ value }: { value: string }) {
-  if (!value || value === 'N/A') return <Minus className="w-4 h-4 text-slate-400" />
-  const num = parseFloat(value.replace(/[^-\d.]/g, ''))
-  if (num > 0) return <TrendingUp className="w-4 h-4 text-emerald-500" />
-  if (num < 0) return <TrendingDown className="w-4 h-4 text-red-500" />
-  return <Minus className="w-4 h-4 text-slate-400" />
 }
 
 export function Dashboard() {
@@ -143,7 +125,7 @@ export function Dashboard() {
             <p className="text-sm text-slate-400">请点击"刷新数据"获取最新排名</p>
           </div>
         ) : (
-          <div className="table-container">
+          <div className="table-container ranking-scroll" role="region" aria-label="标的排名，可横向滚动查看各项评分" tabIndex={0}>
             <table className="ranking-table">
               <thead>
                 <tr>

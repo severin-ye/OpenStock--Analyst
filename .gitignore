@@ -39,6 +39,7 @@ data/companies.json
 
 # Generated output (auto-created by pipeline)
 index.html
+!webapp/frontend/index.html
 output/**/*.html
 output/**/*.md
 

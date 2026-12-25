@@ -2,8 +2,6 @@ import { useParams, Link } from 'react-router-dom'
 import { 
   ArrowLeft, 
   TrendingUp, 
-  TrendingDown, 
-  Minus,
   ExternalLink,
   FileText,
   BarChart3,

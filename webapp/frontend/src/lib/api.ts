@@ -81,8 +81,8 @@ export interface Report {
   modified: string
 }
 
-async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url)
+async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, init)
   if (!res.ok) {
     throw new Error(`API error: ${res.status} ${res.statusText}`)
   }
